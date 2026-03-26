@@ -1,0 +1,35 @@
+{
+  "data_dir": "data",
+  "vectorizer": {
+    "vectorizer_type": "tfidf",
+    "ngram_range": [1, 2],
+    "max_features": null,
+    "min_df": 1,
+    "max_df": 1.0,
+    "use_word": true,
+    "use_char_wb": true,
+    "use_char": true
+  },
+  "classifier": {
+    "classifier_type": "multinomial_nb",
+    "alpha": 1.0,
+    "C": 1.0,
+    "max_iter": 1000
+  },
+  "training": {
+    "test_size": 0.4,
+    "random_state": 42,
+    "cv_folds": 5,
+    "scoring_metrics": ["f1_weighted", "accuracy"]
+  },
+  "output": {
+    "output_dir": "output",
+    "model_filename": "model.pkl",
+    "config_filename": "config.json",
+    "metrics_filename": "metrics.json",
+    "report_filename": "classification_report.txt",
+    "save_config": true,
+    "save_metrics": true,
+    "save_report": true
+  }
+}
