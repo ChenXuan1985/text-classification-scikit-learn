@@ -1,4 +1,24 @@
-/.ipynb_checkpoints/
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# Data and results
+data/
+results/
 *.pkl
-data/**/*.txt
-.idea/**
+*.joblib
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Notebook
+.ipynb_checkpoints/
