@@ -2,3 +2,6 @@
 *.pkl
 data/**/*.txt
 .idea/**
+__pycache__/
+.pytest_cache/
+*.pyc
