@@ -1,0 +1,65 @@
+# Python相关
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# 测试和临时文件
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+
+# 编辑器和IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.DS_Store
+
+# Git相关
+.git/
+.gitignore
+.gitattributes
+
+# 数据和模型文件（挂载使用，不打包进镜像）
+data/
+model.pkl
+*.pkl
+*.pt
+*.pth
+
+# 文档
+README.md
+README_DOCKER.md
+DEPLOY.md
+LICENSE
+
+# 日志
+*.log
+logs/
+
+# 其他
+.dockerignore
+Dockerfile
+docker-compose.yml
+Makefile
