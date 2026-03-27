@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  train:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - .:/app
+    command: python lib/train.py --data data
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  predict:
+    build: .
+    volumes:
+      - .:/app:ro
+    stdin_open: true
+    tty: true
+    command: python lib/predict.py
+    environment:
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      - train
+
+  download:
+    build: .
+    volumes:
+      - ./data:/app/data
+    command: python lib/data.py --out data --file iso-639-1.csv --samples 50
+    environment:
+      - PYTHONUNBUFFERED=1
