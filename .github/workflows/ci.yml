@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Build Docker image
+        run: docker build -t text-classifier .
+      
+      - name: Run smoke test
+        run: |
+          docker run text-classifier python -c "
+          from sklearn.feature_extraction.text import TfidfVectorizer
+          from sklearn.naive_bayes import MultinomialNB
+          from lib.data import get_languages_from_file
+          from lib.train import no_number_preprocessor
+          print('All imports OK')
+          print('Languages:', get_languages_from_file('iso-639-1.csv'))
+          print('Preprocessing:', no_number_preprocessor('Hello 123 World'))
+          print('=== CI Test PASSED ===')
+          "
