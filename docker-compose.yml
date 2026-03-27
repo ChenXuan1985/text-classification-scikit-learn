@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  text-classifier:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: text-classification-sklearn:latest
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  download:
+    extends:
+      service: text-classifier
+    command: download --out /app/data --samples 100 --file iso-639-1.csv
+    profiles:
+      - data
+
+  train:
+    extends:
+      service: text-classifier
+    command: train --data /app/data
+    volumes:
+      - ./data:/app/data
+      - ./model.pkl:/app/model.pkl
+    profiles:
+      - train
+
+  predict:
+    extends:
+      service: text-classifier
+    command: predict
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./model.pkl:/app/model.pkl
+    profiles:
+      - predict
+
+  test:
+    extends:
+      service: text-classifier
+    command: test
+    profiles:
+      - test
